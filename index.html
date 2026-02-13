@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- makes it scale correctly on phone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            min-height: 100svh;
+            /* works better than vh on phones */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: pink url("hearts.jpg") no-repeat center center;
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #800020;
+            font-size: clamp(18px, 4vw, 28px);
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 4px white;
+        }
+
+        .buttons {
+            position: relative;
+            width: 250px;
+            height: 140px;
+            margin: 0 auto;
+        }
+
+        button {
+            position: absolute;
+            padding: 12px 20px;
+            font-size: clamp(14px, 3vw, 18px);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        #yes {
+            left: 20px;
+            background: #ff1e56;
+            color: white;
+        }
+
+        #no {
+            right: 20px;
+            background: #ff9aa2;
+            color: #800020;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>
+            Wob3 y3 me yere from your vexful husband🙄?
+            This valentine na chocomilo na medi b3ma wo from the tip of my heart,
+            3yaa take your husband out😏.
+        </h1>
+
+        <div class="buttons">
+            <button id="yes" onclick="yesClicked()">Yes</button>
+            <button id="no" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const noBtn = document.getElementById("no");
+            const x = Math.random() * 150;
+            const y = Math.random() * 80;
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function yesClicked() {
+            alert("Elicoco the unromantic wife i love okay💖!");
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+
+            const hearts = ["❤️", "💗", "💖", "💘"];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+
+</html>
